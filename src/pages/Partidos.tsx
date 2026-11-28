@@ -143,7 +143,7 @@ const Partidos = () => {
 
   return (
     <div className="min-h-screen -mt-14 bg-[#0a0a0a]">
-      <PageHero title="Partidos" goldWord="Partidos" subtitle={activeTab === 'temporada' ? 'Temporada 2026-2027' : 'Revive la serie final'} />
+      <PageHero title="Partidos" goldWord="Partidos" centered />
 
       <div className="px-5 lg:px-10 max-w-[1200px] lg:mx-auto mt-4 mb-6 flex justify-center">
         <div className="inline-flex gap-1.5 p-1 rounded-full" style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)' }}>
@@ -156,7 +156,7 @@ const Partidos = () => {
               color: activeTab === 'temporada' ? '#FFD700' : 'rgba(255, 255, 255, 0.4)',
             }}
           >
-            2026-2027
+            2025-2026
           </button>
           <button
             type="button"

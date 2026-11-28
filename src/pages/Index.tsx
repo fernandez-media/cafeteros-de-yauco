@@ -129,11 +129,19 @@ const Index = () => {
 
   // ===== PARTIDOS: modal state =====
   const partidosDestacados = [
-    { id: 'juego-5', numero: 'Juego 5', serie: 'Serie 4-1', resultado: '2-3', fecha: '22 de enero, 2026', youtubeId: 'RxmvKjlE6uk', esCampeonato: true },
-    { id: 'juego-4', numero: 'Juego 4', serie: 'Serie 3-1', resultado: '3-1', fecha: '20 de enero, 2026', youtubeId: 'DmSWs9uJIH8', esCampeonato: false },
-    { id: 'juego-3', numero: 'Juego 3', serie: 'Serie 2-1', resultado: '3-1', fecha: '18 de enero, 2026', youtubeId: 'UDEYHpwK2LE', esCampeonato: false },
-    { id: 'juego-2', numero: 'Juego 2', serie: 'Serie 2-0', resultado: '3-0', fecha: '16 de enero, 2026', youtubeId: 'UxgrXXt3q9g', esCampeonato: false },
+    { id: 'juego-5', numero: 'Juego 5', serie: 'Serie 4-1', resultado: '2-3', fecha: '22 de enero, 2026', youtubeId: 'RxmvKjlE6uk', esCampeonato: true, matchup: 'Yauco vs. San Sebastián' },
+    { id: 'juego-4', numero: 'Juego 4', serie: 'Serie 3-1', resultado: '3-1', fecha: '20 de enero, 2026', youtubeId: 'DmSWs9uJIH8', esCampeonato: false, matchup: 'Yauco vs. San Sebastián' },
+    { id: 'juego-3', numero: 'Juego 3', serie: 'Serie 2-1', resultado: '3-1', fecha: '18 de enero, 2026', youtubeId: 'UDEYHpwK2LE', esCampeonato: false, matchup: 'Yauco vs. San Sebastián' },
+    { id: 'juego-2', numero: 'Juego 2', serie: 'Serie 2-0', resultado: '3-0', fecha: '16 de enero, 2026', youtubeId: 'UxgrXXt3q9g', esCampeonato: false, matchup: 'Yauco vs. San Sebastián' },
   ];
+  const temporadaHome = [
+    { id: 'temp-corozal', numero: 'Jornada 12', serie: 'Temporada Regular', resultado: '', fecha: '28 de noviembre, 2026', youtubeId: 'f1mee8brZUw', esCampeonato: false, matchup: 'Yauco vs. Corozal' },
+    { id: 'temp-lares', numero: 'Jornada 11', serie: 'Temporada Regular', resultado: '3-1', fecha: '25 de noviembre, 2026', youtubeId: 'F1DwwtS8BtQ', esCampeonato: false, matchup: 'Yauco vs. Lares' },
+    { id: 'temp-carolina', numero: 'Jornada 10', serie: 'Temporada Regular', resultado: '3-1', fecha: '21 de noviembre, 2026', youtubeId: 'w0FhcmV5VSQ', esCampeonato: false, matchup: 'Yauco vs. Carolina' },
+    { id: 'temp-adjuntas', numero: 'Jornada 9', serie: 'Temporada Regular', resultado: '3-1', fecha: '19 de noviembre, 2026', youtubeId: '6dD5jyBejao', esCampeonato: false, matchup: 'Yauco vs. Adjuntas' },
+  ];
+  const [homePartidosTab, setHomePartidosTab] = useState<'temporada' | 'final'>('temporada');
+  const homePartidos = homePartidosTab === 'temporada' ? temporadaHome : partidosDestacados;
   const [videoModalId, setVideoModalId] = useState<string | null>(null);
   const openVideoModal = (youtubeId: string) => {
     if (youtubeId.startsWith('PLACEHOLDER')) return;
@@ -891,13 +899,28 @@ const Index = () => {
         <ScrollReveal variant="blur" distance={40}>
           <div className="flex flex-col items-center mb-6 lg:mb-12">
             <h2 className="font-display font-black text-3xl lg:text-6xl uppercase text-white m-0 tracking-tight text-center">Partidos</h2>
-            <p className="text-white/40 text-xs lg:text-sm mt-2 uppercase tracking-widest text-center">Revive la serie final</p>
+            <div className="flex items-center bg-white/5 rounded-full p-1 mt-4 border border-white/10">
+              <button
+                type="button"
+                onClick={() => setHomePartidosTab('temporada')}
+                className={`px-5 py-1.5 rounded-full text-[11px] lg:text-[12px] font-display font-bold uppercase tracking-wider transition-all duration-200 ${homePartidosTab === 'temporada' ? 'bg-gold text-black' : 'text-white/50 hover:text-white/70'}`}
+              >
+                2025-2026
+              </button>
+              <button
+                type="button"
+                onClick={() => setHomePartidosTab('final')}
+                className={`px-5 py-1.5 rounded-full text-[11px] lg:text-[12px] font-display font-bold uppercase tracking-wider transition-all duration-200 ${homePartidosTab === 'final' ? 'bg-gold text-black' : 'text-white/50 hover:text-white/70'}`}
+              >
+                Serie Final 2025
+              </button>
+            </div>
           </div>
         </ScrollReveal>
 
         {/* MOBILE: compact horizontal cards */}
         <div className="flex flex-col gap-2.5 lg:hidden">
-          {partidosDestacados.map((partido, index) => {
+          {homePartidos.map((partido, index) => {
             const isPlaceholder = partido.youtubeId.startsWith('PLACEHOLDER');
             return (
               <ScrollReveal key={partido.id} delay={index * 0.08} variant="left" distance={60}>
@@ -950,7 +973,7 @@ const Index = () => {
                       <span className="text-white/40 font-semibold">{partido.serie}</span>
                     </div>
                     <p className="text-sm font-bold text-white mt-1 m-0">
-                      Yauco vs. San Sebastián
+                      {partido.matchup}
                     </p>
                   </div>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.4)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
@@ -967,7 +990,7 @@ const Index = () => {
 
         {/* DESKTOP: 4-col grid */}
         <div className="hidden lg:grid lg:grid-cols-4 gap-6">
-          {partidosDestacados.map((partido, index) => {
+          {homePartidos.map((partido, index) => {
             const isPlaceholder = partido.youtubeId.startsWith('PLACEHOLDER');
             return (
               <ScrollReveal key={partido.id} delay={index * 0.1} variant="slideUp" distance={70}>
@@ -1020,7 +1043,7 @@ const Index = () => {
                       <span className="text-white/50">{partido.serie}</span>
                     </div>
                     <p className="text-sm font-bold text-white mt-1 m-0">
-                      Yauco vs. San Sebastián
+                      {partido.matchup}
                     </p>
                     <p className="text-xs text-white/40 mt-1 m-0">
                       {partido.fecha}
