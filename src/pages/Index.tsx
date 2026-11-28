@@ -711,7 +711,7 @@ const Index = () => {
       </ScrollReveal>
 
       {/* ===== BOLETERIA PREVIEW ===== */}
-      <section className="px-5 pt-2 pb-10">
+      <section className="px-5 pt-2 pb-4">
         <ScrollReveal variant="slideUp" distance={70}>
           {/* Mobile: full CTA card */}
           <div className="lg:hidden relative rounded-2xl overflow-hidden border-2 border-gold transition-all duration-300 hover:border-gold/80 hover:shadow-[0_0_20px_rgba(255,215,0,0.3)]">
@@ -808,7 +808,7 @@ const Index = () => {
       </section>
 
       {/* ===== MERCH PREVIEW ===== */}
-      <section className="px-5 py-10">
+      <section className="px-5 pt-4 pb-10">
         <ScrollReveal variant="blur" distance={30}>
           <div className="flex flex-col items-center lg:flex-row lg:items-center lg:justify-between mb-5">
             <h2 className="font-display font-bold text-2xl uppercase text-white m-0">
