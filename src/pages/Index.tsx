@@ -227,18 +227,25 @@ const Index = () => {
   }, []);
 
   useEffect(() => {
-    const v = heroVideoRef.current;
-    if (!v) return;
-    const tryPlay = () => { v.play().catch(() => {}); };
-    const onVisible = () => { if (!document.hidden) tryPlay(); };
-    const onPause = () => { if (!document.hidden) setTimeout(tryPlay, 100); };
-    tryPlay();
-    v.addEventListener('loadeddata', tryPlay);
-    v.addEventListener('pause', onPause);
+    const videos = [heroVideoRef.current, heroVideoContainerRef.current].filter(Boolean) as HTMLVideoElement[];
+    if (!videos.length) return;
+    const tryPlay = (v: HTMLVideoElement) => { v.play().catch(() => {}); };
+    const onVisible = () => { if (!document.hidden) videos.forEach(tryPlay); };
+    const handlers: Array<() => void> = [];
+    videos.forEach(v => {
+      const play = () => tryPlay(v);
+      const onPause = () => { if (!document.hidden) setTimeout(play, 100); };
+      play();
+      v.addEventListener('loadeddata', play);
+      v.addEventListener('pause', onPause);
+      handlers.push(() => {
+        v.removeEventListener('loadeddata', play);
+        v.removeEventListener('pause', onPause);
+      });
+    });
     document.addEventListener('visibilitychange', onVisible);
     return () => {
-      v.removeEventListener('loadeddata', tryPlay);
-      v.removeEventListener('pause', onPause);
+      handlers.forEach(h => h());
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [videoStrategy.loadSources]);
@@ -332,6 +339,7 @@ const Index = () => {
           loop
           playsInline
           preload={videoStrategy.preload}
+          poster={heroFirstFrameUrl}
           aria-hidden="true"
           className="absolute inset-x-0 top-0 bottom-0 w-full object-cover will-change-transform"
           style={{ objectPosition: 'center 20%', transform: 'scale(0.92)', transformOrigin: 'center top' }}
@@ -905,14 +913,14 @@ const Index = () => {
                 onClick={() => setHomePartidosTab('temporada')}
                 className={`px-5 py-1.5 rounded-full text-[11px] lg:text-[12px] font-display font-bold uppercase tracking-wider transition-all duration-200 ${homePartidosTab === 'temporada' ? 'bg-gold text-black' : 'text-white/50 hover:text-white/70'}`}
               >
-                2025-2026
+                2026-2027
               </button>
               <button
                 type="button"
                 onClick={() => setHomePartidosTab('final')}
                 className={`px-5 py-1.5 rounded-full text-[11px] lg:text-[12px] font-display font-bold uppercase tracking-wider transition-all duration-200 ${homePartidosTab === 'final' ? 'bg-gold text-black' : 'text-white/50 hover:text-white/70'}`}
               >
-                Serie Final 2025
+                2025-2026
               </button>
             </div>
           </div>
@@ -967,18 +975,18 @@ const Index = () => {
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-gold font-black">
-                      <span>{partido.numero}</span>
-                      <span className="text-white/20">·</span>
-                      <span className="text-white/40 font-semibold">{partido.serie}</span>
-                    </div>
+                    <span className="text-[11px] uppercase tracking-wider text-white/40 font-semibold">{partido.serie}</span>
                     <p className="text-sm font-bold text-white mt-1 m-0">
                       {partido.matchup}
                     </p>
                   </div>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.4)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
+                  {partido.resultado ? (
+                    <span className="flex-shrink-0 text-sm font-display font-bold text-gold">{partido.resultado}</span>
+                  ) : (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.4)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  )}
                 </button>
               </ScrollReveal>
             );
@@ -1037,10 +1045,11 @@ const Index = () => {
                     )}
                   </div>
                   <div className="p-4" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                    <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-gold font-bold">
-                      <span>{partido.numero}</span>
-                      <span className="text-white/20">·</span>
-                      <span className="text-white/50">{partido.serie}</span>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] uppercase tracking-wider text-white/40 font-semibold">{partido.serie}</span>
+                      {partido.resultado && (
+                        <span className="text-sm font-display font-bold text-gold">{partido.resultado}</span>
+                      )}
                     </div>
                     <p className="text-sm font-bold text-white mt-1 m-0">
                       {partido.matchup}

@@ -156,7 +156,7 @@ const Partidos = () => {
               color: activeTab === 'temporada' ? '#FFD700' : 'rgba(255, 255, 255, 0.4)',
             }}
           >
-            2025-2026
+            2026-2027
           </button>
           <button
             type="button"
@@ -167,7 +167,7 @@ const Partidos = () => {
               color: activeTab === 'final' ? '#FFD700' : 'rgba(255, 255, 255, 0.4)',
             }}
           >
-            Serie Final 2025
+            2025-2026
           </button>
         </div>
       </div>
