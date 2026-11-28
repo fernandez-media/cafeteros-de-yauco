@@ -7,6 +7,10 @@ const cafeterosLogoUrl = `${BASE}assets/opt/cafeteros-logo-192.webp`;
 const teamLogoMap: Record<string, string> = {
   caribes: `${BASE}media/logos/caribes.webp`,
   plataneros: `${BASE}media/logos/plataneros.webp`,
+  gigantes: `${BASE}media/logos/gigantes.webp`,
+  patriotas: `${BASE}media/logos/patriotas.webp`,
+  adjuntas: `${BASE}media/logos/adjuntas.webp`,
+  naranjito: `${BASE}media/logos/naranjito.webp`,
 };
 
 const TeamLogo = ({ logoKey, name }: { logoKey: string | null; name: string }) => {
@@ -42,6 +46,39 @@ type Partido = {
   esCampeonato: boolean;
   contexto?: string;
 };
+
+type Tab = 'temporada' | 'final';
+
+const temporadaData: Partido[] = [
+  {
+    id: 'temp-corozal', numero: 'Jornada 12', serie: 'semifinal', serieLabel: 'Temporada Regular',
+    equipoLocal: 'Plataneros de Corozal', equipoLocalCorto: 'COROZAL', equipoLocalLogoKey: 'plataneros',
+    equipoVisitante: 'Cafeteros de Yauco', equipoVisitanteCorto: 'YAUCO', equipoVisitanteLogoKey: null,
+    resultado: '', ganador: 'local', fecha: '28 de noviembre, 2026',
+    youtubeId: 'f1mee8brZUw', esCampeonato: false,
+  },
+  {
+    id: 'temp-lares', numero: 'Jornada 11', serie: 'semifinal', serieLabel: 'Temporada Regular',
+    equipoLocal: 'Cafeteros de Yauco', equipoLocalCorto: 'YAUCO', equipoLocalLogoKey: null,
+    equipoVisitante: 'Patriotas de Lares', equipoVisitanteCorto: 'LARES', equipoVisitanteLogoKey: 'patriotas',
+    resultado: '3-1', ganador: 'local', fecha: '25 de noviembre, 2026',
+    youtubeId: 'F1DwwtS8BtQ', esCampeonato: false,
+  },
+  {
+    id: 'temp-carolina', numero: 'Jornada 10', serie: 'semifinal', serieLabel: 'Temporada Regular',
+    equipoLocal: 'Gigantes de Carolina', equipoLocalCorto: 'CAROLINA', equipoLocalLogoKey: 'gigantes',
+    equipoVisitante: 'Cafeteros de Yauco', equipoVisitanteCorto: 'YAUCO', equipoVisitanteLogoKey: null,
+    resultado: '3-1', ganador: 'visitante', fecha: '21 de noviembre, 2026',
+    youtubeId: 'w0FhcmV5VSQ', esCampeonato: false,
+  },
+  {
+    id: 'temp-adjuntas', numero: 'Jornada 9', serie: 'semifinal', serieLabel: 'Temporada Regular',
+    equipoLocal: 'Cafeteros de Yauco', equipoLocalCorto: 'YAUCO', equipoLocalLogoKey: null,
+    equipoVisitante: 'Gigantes de Adjuntas', equipoVisitanteCorto: 'ADJUNTAS', equipoVisitanteLogoKey: 'adjuntas',
+    resultado: '3-1', ganador: 'local', fecha: '19 de noviembre, 2026',
+    youtubeId: '6dD5jyBejao', esCampeonato: false,
+  },
+];
 
 const partidosData: Partido[] = [
   {
@@ -83,6 +120,7 @@ const partidosData: Partido[] = [
 
 
 const Partidos = () => {
+  const [activeTab, setActiveTab] = useState<Tab>('temporada');
   const [videoModalId, setVideoModalId] = useState<string | null>(null);
 
   const openVideoModal = (youtubeId: string) => {
@@ -105,16 +143,39 @@ const Partidos = () => {
 
   return (
     <div className="min-h-screen -mt-14 bg-[#0a0a0a]">
-      <PageHero title="Partidos" goldWord="Partidos" subtitle="Revive la serie final" />
+      <PageHero title="Partidos" goldWord="Partidos" subtitle={activeTab === 'temporada' ? 'Temporada 2026-2027' : 'Revive la serie final'} />
 
-      <div className="px-5 lg:px-10 max-w-[1200px] lg:mx-auto mt-4 mb-6">
-        <h2 className="font-display font-black text-xl uppercase text-white m-0 tracking-tight text-center">Serie Final</h2>
+      <div className="px-5 lg:px-10 max-w-[1200px] lg:mx-auto mt-4 mb-6 flex justify-center">
+        <div className="inline-flex gap-1.5 p-1 rounded-full" style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)' }}>
+          <button
+            type="button"
+            onClick={() => setActiveTab('temporada')}
+            className="px-5 py-2 rounded-full text-[11px] lg:text-[12px] font-bold uppercase tracking-wider transition-all duration-200 border-0 cursor-pointer"
+            style={{
+              backgroundColor: activeTab === 'temporada' ? 'rgba(255, 215, 0, 0.15)' : 'transparent',
+              color: activeTab === 'temporada' ? '#FFD700' : 'rgba(255, 255, 255, 0.4)',
+            }}
+          >
+            2026-2027
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('final')}
+            className="px-5 py-2 rounded-full text-[11px] lg:text-[12px] font-bold uppercase tracking-wider transition-all duration-200 border-0 cursor-pointer"
+            style={{
+              backgroundColor: activeTab === 'final' ? 'rgba(255, 215, 0, 0.15)' : 'transparent',
+              color: activeTab === 'final' ? '#FFD700' : 'rgba(255, 255, 255, 0.4)',
+            }}
+          >
+            Serie Final 2025
+          </button>
+        </div>
       </div>
 
       {/* LISTA */}
       <div className="px-5 lg:px-10 pb-12 lg:pb-20 max-w-[1000px] lg:mx-auto">
         <div className="flex flex-col gap-3">
-          {partidosData.map((partido, index) => {
+          {(activeTab === 'temporada' ? temporadaData : partidosData).map((partido, index) => {
             const isPlaceholder = partido.youtubeId.startsWith('PLACEHOLDER');
             return (
               <button
