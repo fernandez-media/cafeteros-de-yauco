@@ -127,10 +127,10 @@ const Calendario = () => {
               Octubre a Diciembre 2026
             </p>
             {(wins > 0 || losses > 0) && (
-              <div className="flex items-center justify-center gap-3 mt-2 lg:mt-3">
-                <span className="font-display font-black text-sm lg:text-base text-gold">{wins}W</span>
-                <span className="text-white/20 text-xs">—</span>
-                <span className="font-display font-black text-sm lg:text-base text-red-500/80">{losses}L</span>
+              <div className="flex items-center justify-center gap-4 mt-3 lg:mt-4">
+                <span className="font-display font-black text-3xl lg:text-4xl text-gold">{wins}W</span>
+                <span className="text-white/20 text-lg lg:text-xl">—</span>
+                <span className="font-display font-black text-3xl lg:text-4xl text-red-500/80">{losses}L</span>
               </div>
             )}
           </div>

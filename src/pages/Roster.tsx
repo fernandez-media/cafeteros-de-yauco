@@ -5,7 +5,7 @@ import { roster, staff, medical, fitness, generalManager, management, coOwner, d
 
 const Roster = () => {
   return (
-    <div className="min-h-screen -mt-14">
+    <div className="min-h-screen -mt-14" style={{ overscrollBehavior: 'none' }}>
       {/* Hero */}
       <div className="relative w-full h-[220px] lg:h-[420px] overflow-hidden">
         <ResponsiveImage
@@ -34,7 +34,7 @@ const Roster = () => {
         </div>
       </div>
 
-      <div className="px-4 lg:px-12 pb-16 pt-5 lg:pt-12 max-w-[1200px] mx-auto">
+      <div className="px-4 lg:px-12 pb-0 lg:pb-16 pt-5 lg:pt-12 max-w-[1200px] mx-auto">
         {/* Jugadores */}
         <ScrollReveal variant="blur" distance={40}>
           <h2 className="font-display font-black text-xl lg:text-3xl uppercase text-white m-0 mb-4 tracking-tight">
@@ -184,6 +184,9 @@ const Roster = () => {
             ))}
           </div>
         </div>
+
+        {/* Spacer to clear DockBar on mobile */}
+        <div className="lg:hidden" style={{ height: 'env(safe-area-inset-bottom, 0px)' }} />
       </div>
     </div>
   );

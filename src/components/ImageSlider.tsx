@@ -1,6 +1,7 @@
 import { useRef, useEffect, useCallback, useState } from 'react';
 
 const sliderImages = [
+  { src: `${import.meta.env.BASE_URL}assets/slider/axel-grita.webp`, alt: 'Axel Meléndez celebrando intensamente' },
   { src: `${import.meta.env.BASE_URL}assets/slider/comentaristas.webp`, alt: 'Comentaristas Cafeteros' },
   { src: `${import.meta.env.BASE_URL}assets/slider/jugador-servicio.webp`, alt: 'Jugador preparando servicio' },
   { src: `${import.meta.env.BASE_URL}assets/slider/axel-celebra.webp`, alt: 'Axel Meléndez celebrando' },
