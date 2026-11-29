@@ -1,12 +1,12 @@
 import { useRef, useEffect, useCallback, useState } from 'react';
 
 const sliderImages = [
-  { src: `${import.meta.env.BASE_URL}assets/slider/kevin.webp`, alt: 'Cafeteros jugada de voleo' },
-  { src: `${import.meta.env.BASE_URL}assets/slider/ivan.webp`, alt: 'Cafeteros celebración victoria' },
-  { src: `${import.meta.env.BASE_URL}assets/slider/abel.webp`, alt: 'Cafeteros en acción' },
-  { src: `${import.meta.env.BASE_URL}assets/slider/arnel.webp`, alt: 'Cafeteros celebración' },
-  { src: `${import.meta.env.BASE_URL}assets/slider/diego.webp`, alt: 'Cafeteros equipo' },
-  { src: `${import.meta.env.BASE_URL}assets/slider/jessie.webp`, alt: 'Cafeteros victoria' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/comentaristas.webp`, alt: 'Comentaristas Cafeteros' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/jugador-servicio.webp`, alt: 'Jugador preparando servicio' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/axel-celebra.webp`, alt: 'Axel Meléndez celebrando' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/fanaticos.webp`, alt: 'Fanáticos en el coliseo' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/coaching-staff.webp`, alt: 'Coaching staff planificando' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/equipo-celebra.webp`, alt: 'Equipo celebrando victoria' },
 ];
 
 const allImages = [...sliderImages, ...sliderImages, ...sliderImages];

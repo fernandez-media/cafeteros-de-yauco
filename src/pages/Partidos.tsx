@@ -54,7 +54,7 @@ const temporadaData: Partido[] = [
     id: 'temp-corozal', numero: 'Jornada 12', serie: 'semifinal', serieLabel: 'Temporada Regular',
     equipoLocal: 'Plataneros de Corozal', equipoLocalCorto: 'COROZAL', equipoLocalLogoKey: 'plataneros',
     equipoVisitante: 'Cafeteros de Yauco', equipoVisitanteCorto: 'YAUCO', equipoVisitanteLogoKey: null,
-    resultado: '', ganador: 'local', fecha: '28 de noviembre, 2026',
+    resultado: '3-1', ganador: 'visitante', fecha: '28 de noviembre, 2026',
     youtubeId: 'f1mee8brZUw', esCampeonato: false,
   },
   {

@@ -135,7 +135,7 @@ const Index = () => {
     { id: 'juego-2', numero: 'Juego 2', serie: 'Serie 2-0', resultado: '3-0', fecha: '16 de enero, 2026', youtubeId: 'UxgrXXt3q9g', esCampeonato: false, matchup: 'Yauco vs. San Sebastián' },
   ];
   const temporadaHome = [
-    { id: 'temp-corozal', numero: 'Jornada 12', serie: 'Temporada Regular', resultado: '', fecha: '28 de noviembre, 2026', youtubeId: 'f1mee8brZUw', esCampeonato: false, matchup: 'Yauco vs. Corozal' },
+    { id: 'temp-corozal', numero: 'Jornada 12', serie: 'Temporada Regular', resultado: '3-1', fecha: '28 de noviembre, 2026', youtubeId: 'f1mee8brZUw', esCampeonato: false, matchup: 'Yauco vs. Corozal' },
     { id: 'temp-lares', numero: 'Jornada 11', serie: 'Temporada Regular', resultado: '3-1', fecha: '25 de noviembre, 2026', youtubeId: 'F1DwwtS8BtQ', esCampeonato: false, matchup: 'Yauco vs. Lares' },
     { id: 'temp-carolina', numero: 'Jornada 10', serie: 'Temporada Regular', resultado: '3-1', fecha: '21 de noviembre, 2026', youtubeId: 'w0FhcmV5VSQ', esCampeonato: false, matchup: 'Yauco vs. Carolina' },
     { id: 'temp-adjuntas', numero: 'Jornada 9', serie: 'Temporada Regular', resultado: '3-1', fecha: '19 de noviembre, 2026', youtubeId: '6dD5jyBejao', esCampeonato: false, matchup: 'Yauco vs. Adjuntas' },
@@ -185,7 +185,8 @@ const Index = () => {
         }
 
         if (heroVideoContainerRef.current && scrollY < vh) {
-          heroVideoContainerRef.current.style.transform = `translateY(${scrollY * 0.15}px) scale(${1 + scrollY * 0.0003})`;
+          const baseY = window.innerHeight * 0.06;
+          heroVideoContainerRef.current.style.transform = `translateY(${baseY + scrollY * 0.15}px) scale(${1.1 + scrollY * 0.0003})`;
         }
 
         document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(el => {
@@ -342,7 +343,7 @@ const Index = () => {
           poster={heroFirstFrameUrl}
           aria-hidden="true"
           className="absolute inset-x-0 top-0 bottom-0 w-full object-cover will-change-transform"
-          style={{ objectPosition: 'center 20%', transform: 'scale(0.92)', transformOrigin: 'center top' }}
+          style={{ objectPosition: 'center center', transform: 'translateY(6%) scale(1.1)', transformOrigin: 'center center' }}
         >
           {videoStrategy.loadSources && (
             <>

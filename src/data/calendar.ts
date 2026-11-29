@@ -21,7 +21,7 @@ export const calendar: Game[] = [
   { date: 'Noviembre 19', time: '', kickoff: '8:00 PM', opponent: 'Gigantes de Adjuntas', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, score: '3-1', result: 'W' },
   { date: 'Noviembre 21', time: '', opponent: 'Gigantes de Carolina', location: 'Coliseo Guillermo Angulo, Carolina', isHome: false, score: '3-1', result: 'W' },
   { date: 'Noviembre 25', time: '', opponent: 'Patriotas de Lares', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, score: '3-1', result: 'W' },
-  { date: 'Noviembre 28', time: '', opponent: 'Plataneros de Corozal', location: 'Carmen Zoraida Figueroa, Corozal', isHome: false },
+  { date: 'Noviembre 28', time: '', opponent: 'Plataneros de Corozal', location: 'Carmen Zoraida Figueroa, Corozal', isHome: false, score: '3-1', result: 'W' },
   { date: 'Diciembre 4', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true },
   { date: 'Diciembre 6', time: '', opponent: 'Gigantes de Adjuntas', location: 'Coliseo Rafael Llull Pérez, Adjuntas', isHome: false },
   { date: 'Diciembre 8', time: '', opponent: 'Gigantes de Carolina', location: 'Coliseo Guillermo Angulo, Carolina', isHome: false },
