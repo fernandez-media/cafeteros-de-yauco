@@ -981,13 +981,9 @@ const Index = () => {
                       {partido.matchup}
                     </p>
                   </div>
-                  {partido.resultado ? (
-                    <span className="flex-shrink-0 text-sm font-display font-bold text-gold">{partido.resultado}</span>
-                  ) : (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.4)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
-                      <polyline points="9 18 15 12 9 6" />
-                    </svg>
-                  )}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.4)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
                 </button>
               </ScrollReveal>
             );
@@ -1048,9 +1044,6 @@ const Index = () => {
                   <div className="p-4" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] uppercase tracking-wider text-white/40 font-semibold">{partido.serie}</span>
-                      {partido.resultado && (
-                        <span className="text-sm font-display font-bold text-gold">{partido.resultado}</span>
-                      )}
                     </div>
                     <p className="text-sm font-bold text-white mt-1 m-0">
                       {partido.matchup}

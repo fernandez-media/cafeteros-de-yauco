@@ -7,6 +7,11 @@ const sliderImages = [
   { src: `${import.meta.env.BASE_URL}assets/slider/fanaticos.webp`, alt: 'Fanáticos en el coliseo' },
   { src: `${import.meta.env.BASE_URL}assets/slider/coaching-staff.webp`, alt: 'Coaching staff planificando' },
   { src: `${import.meta.env.BASE_URL}assets/slider/equipo-celebra.webp`, alt: 'Equipo celebrando victoria' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/fans-courtside.webp`, alt: 'Fanáticos en primera fila' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/cheerleader.webp`, alt: 'Cheerleader con pompones' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/arnel-celebra.webp`, alt: 'Arnel Cabrera celebrando' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/banda.webp`, alt: 'Banda escolar en el coliseo' },
+  { src: `${import.meta.env.BASE_URL}assets/slider/diego-celebra.webp`, alt: 'Diego Negrón celebrando' },
 ];
 
 const allImages = [...sliderImages, ...sliderImages, ...sliderImages];
@@ -41,7 +46,7 @@ const ImageSlider = () => {
       return;
     }
 
-    scrollAccum.current += 0.75;
+    scrollAccum.current += 1.1;
     if (scrollAccum.current >= 1) {
       const step = Math.floor(scrollAccum.current);
       container.scrollLeft += step;
