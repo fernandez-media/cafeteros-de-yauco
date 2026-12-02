@@ -724,15 +724,11 @@ const Index = () => {
         <ScrollReveal variant="slideUp" distance={70}>
           {/* Mobile: full CTA card */}
           <div className="lg:hidden relative rounded-2xl overflow-hidden border-2 border-gold transition-all duration-300 hover:border-gold/80 hover:shadow-[0_0_20px_rgba(255,215,0,0.3)]">
-            <ResponsiveImage
-              name="hero"
+            <img
+              src={`${import.meta.env.BASE_URL}assets/boleteria-banner.webp`}
               alt=""
-              width={1920}
-              height={1080}
-              sizes="100vw"
-              ariaHidden
-              pictureClassName="absolute inset-0 w-full h-full"
-              className="w-full h-full object-cover"
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover"
               style={{ opacity: 0.35 }}
             />
             <div
