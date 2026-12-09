@@ -59,7 +59,7 @@ export const roster: Player[] = [
   { number: '26', name: 'Yadiel Nadal', position: 'Colocador', photo: photo('yadiel-nadal.webp') },
   { number: '3', name: 'Daniel Rivera', position: 'Esquina', photo: photo('daniel-rivera.webp') },
   { number: '17', name: 'Michael De La Cruz', position: 'Central', photo: photo('michael-de-la-cruz.webp') },
-  { number: '?', name: 'Juanqui Rivas', position: 'Libero' },
+  { number: '8', name: 'Juanki Ribas', position: 'Libero', photo: photo('juanki-ribas.webp') },
   { number: '30', name: 'Nick West', position: 'Central', photo: photo('nick-west.webp') },
   { number: '10', name: 'James Cintrón', position: 'Central', photo: photo('james-cintron.webp') },
   { number: '20', name: 'Gregory Torres', position: 'Opuesto', photo: photo('gregory-torres.webp') },
