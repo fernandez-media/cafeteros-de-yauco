@@ -42,14 +42,15 @@ const getDaysUntil = (dateStr: string) => {
 type Filter = 'todos' | 'local' | 'visitante';
 
 const groupByMonth = (games: typeof calendar) => {
-  const groups: { month: string; games: typeof calendar }[] = [];
+  const groups: { month: string; phase?: string; games: typeof calendar }[] = [];
   games.forEach((game) => {
     const month = game.date.split(' ')[0];
+    const phase = game.phase;
     const last = groups[groups.length - 1];
-    if (last && last.month === month) {
+    if (last && last.month === month && last.phase === phase) {
       last.games.push(game);
     } else {
-      groups.push({ month, games: [game] });
+      groups.push({ month, phase, games: [game] });
     }
   });
   return groups;
@@ -124,7 +125,7 @@ const Calendario = () => {
               Calendario
             </h1>
             <p className="text-white/40 lg:text-white/70 text-xs lg:text-sm mt-1.5 lg:mt-4 m-0 uppercase tracking-[0.12em]">
-              Octubre a Diciembre 2026
+              Temporada 2026-2027
             </p>
             {(wins > 0 || losses > 0) && (
               <div className="flex items-center justify-center gap-4 mt-3 lg:mt-4">
@@ -143,7 +144,7 @@ const Calendario = () => {
           <div className="px-5 lg:px-12 pt-4 lg:pt-10">
             <ScrollReveal variant="blur" distance={30}>
               <p className="text-[11px] font-bold uppercase tracking-[0.15em] mb-2.5 m-0" style={{ color: 'rgba(255, 215, 0, 0.6)' }}>
-                Próximo partido
+                Próximo partido {nextGame.phase && `· ${nextGame.phase}`}
               </p>
               <div
                 className="rounded-2xl p-3.5 lg:p-6 relative overflow-hidden"
@@ -222,7 +223,7 @@ const Calendario = () => {
         {/* Games by month */}
         {months.map((group, gi) => (
           <div
-            key={group.month}
+            key={`${group.month}-${group.phase || 'reg'}`}
             className={`pt-6 lg:pt-10 pb-3 lg:pb-0 px-5 lg:px-12 ${gi % 2 === 1 ? 'lg:mx-0' : ''}`}
             style={gi % 2 === 1 ? {
               backgroundColor: 'rgba(255, 215, 0, 0.025)',
@@ -241,7 +242,11 @@ const Calendario = () => {
             <ScrollReveal variant="blur" distance={30}>
               <div className="flex items-center gap-3 mb-3 lg:mb-6">
                 <h2 className="font-display font-black text-2xl lg:text-4xl uppercase text-white m-0 tracking-tight">
-                  {group.month === 'TBD' ? 'Por confirmar' : (
+                  {group.phase ? (
+                    <>
+                      <span className="text-gold">{group.phase}</span>
+                    </>
+                  ) : group.month === 'TBD' ? 'Por confirmar' : (
                     <>
                       <span className="lg:hidden">{group.month}</span>
                       <span className="hidden lg:inline">{group.month} 2026</span>

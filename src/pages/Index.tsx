@@ -598,7 +598,7 @@ const Index = () => {
                       </p>
                     )}
                     <p className="text-white/50 text-[15px] mt-2 m-0">
-                      LVSM · Juego {i + 1} · {game.isHome ? 'Local' : 'Visitante'}
+                      LVSM · {game.phase || `Juego ${i + 1}`} · {game.isHome ? 'Local' : 'Visitante'}
                     </p>
                     <p className="text-white/30 text-xs mt-1 m-0 line-clamp-1">
                       {game.location}

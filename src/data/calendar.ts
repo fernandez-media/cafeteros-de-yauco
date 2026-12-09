@@ -7,6 +7,7 @@ export interface Game {
   isHome: boolean;
   score?: string;
   result?: 'W' | 'L';
+  phase?: string;
 }
 
 export const calendar: Game[] = [
@@ -22,7 +23,9 @@ export const calendar: Game[] = [
   { date: 'Noviembre 21', time: '', opponent: 'Gigantes de Carolina', location: 'Coliseo Guillermo Angulo, Carolina', isHome: false, score: '3-1', result: 'W' },
   { date: 'Noviembre 25', time: '', opponent: 'Patriotas de Lares', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, score: '3-1', result: 'W' },
   { date: 'Noviembre 28', time: '', opponent: 'Plataneros de Corozal', location: 'Carmen Zoraida Figueroa, Corozal', isHome: false, score: '3-1', result: 'W' },
-  { date: 'Diciembre 4', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true },
-  { date: 'Diciembre 6', time: '', opponent: 'Gigantes de Adjuntas', location: 'Coliseo Rafael Llull Pérez, Adjuntas', isHome: false },
-  { date: 'Diciembre 8', time: '', opponent: 'Gigantes de Carolina', location: 'Coliseo Guillermo Angulo, Carolina', isHome: false },
+  { date: 'Diciembre 4', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, score: '3-1', result: 'W' },
+  { date: 'Diciembre 6', time: '', opponent: 'Gigantes de Adjuntas', location: 'Coliseo Rafael Llull Pérez, Adjuntas', isHome: false, score: '3-1', result: 'W' },
+  { date: 'Diciembre 8', time: '', opponent: 'Gigantes de Carolina', location: 'Coliseo Guillermo Angulo, Carolina', isHome: false, score: '3-2', result: 'W' },
+  { date: 'Diciembre 10', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, phase: 'Repechaje' },
+  { date: 'Diciembre 13', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Gelito Ortega, Naranjito', isHome: false, phase: 'Repechaje' },
 ];
