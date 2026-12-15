@@ -27,5 +27,6 @@ export const calendar: Game[] = [
   { date: 'Diciembre 6', time: '', opponent: 'Gigantes de Adjuntas', location: 'Coliseo Rafael Llull Pérez, Adjuntas', isHome: false, score: '3-1', result: 'W' },
   { date: 'Diciembre 8', time: '', opponent: 'Gigantes de Carolina', location: 'Coliseo Guillermo Angulo, Carolina', isHome: false, score: '3-2', result: 'W' },
   { date: 'Diciembre 10', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, phase: 'Repechaje', score: '3-0', result: 'W' },
-  { date: 'Diciembre 13', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Gelito Ortega, Naranjito', isHome: false, phase: 'Repechaje' },
+  { date: 'Diciembre 13', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Gelito Ortega, Naranjito', isHome: false, phase: 'Repechaje', score: '0-3', result: 'L' },
+  { date: 'Diciembre 17', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, phase: 'Repechaje' },
 ];
