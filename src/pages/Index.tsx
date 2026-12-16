@@ -458,12 +458,12 @@ const Index = () => {
                       Por anunciar
                     </span>
                   ) : (
-                    <span className="text-white/70 text-[11px] font-bold uppercase tracking-wide whitespace-nowrap">
+                    <span className="text-white/70 text-[9px] font-bold uppercase tracking-wide">
                       {getGameDayFull(game.date)}, {game.date}{game.time ? ` · ${game.time}` : ''}
                     </span>
                   )}
                   <span
-                    className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full whitespace-nowrap"
+                    className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0"
                     style={{
                       backgroundColor: game.isHome ? 'rgba(255, 215, 0, 0.15)' : 'rgba(255, 255, 255, 0.08)',
                       color: game.isHome ? '#FFD700' : 'rgba(255, 255, 255, 0.5)',
