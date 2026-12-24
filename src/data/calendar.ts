@@ -30,7 +30,7 @@ export const calendar: Game[] = [
   { date: 'Diciembre 13', time: '', opponent: 'Changos de Naranjito', location: 'Coliseo Gelito Ortega, Naranjito', isHome: false, phase: 'Repechaje', score: '0-3', result: 'L' },
   { date: 'Diciembre 15', time: '8:00 PM', opponent: 'Changos de Naranjito', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, phase: 'Repechaje', score: '3-0', result: 'W' },
   { date: 'Diciembre 20', time: '8:00 PM', opponent: 'Plataneros de Corozal', location: 'Coliseo Carmen Z. Figueroa, Corozal', isHome: false, phase: 'Semifinal', score: '1-3', result: 'L' },
-  { date: 'Diciembre 22', time: '8:00 PM', opponent: 'Plataneros de Corozal', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, phase: 'Semifinal' },
+  { date: 'Diciembre 22', time: '8:00 PM', opponent: 'Plataneros de Corozal', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, phase: 'Semifinal', score: '3-1', result: 'W' },
   { date: 'Diciembre 26', time: '8:00 PM', opponent: 'Plataneros de Corozal', location: 'Coliseo Carmen Z. Figueroa, Corozal', isHome: false, phase: 'Semifinal' },
   { date: 'Diciembre 28', time: '8:00 PM', opponent: 'Plataneros de Corozal', location: 'Coliseo Raúl Pipote Oliveras, Yauco', isHome: true, phase: 'Semifinal' },
   { date: 'Diciembre 30', time: '8:00 PM', opponent: 'Plataneros de Corozal', location: 'Coliseo Carmen Z. Figueroa, Corozal', isHome: false, phase: 'Semifinal' },
